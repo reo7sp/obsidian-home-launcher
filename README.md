@@ -1,4 +1,7 @@
-# Home Launcher
+# Home Launcher (Local)
+
+This fork of [Home Launcher](https://github.com/SoulBits-Vibe/obsidian-home-launcher)
+uses the workspace history and adjusts the mobile layout for floating navigation and the keyboard.
 
 Replaces new tabs in [Obsidian](https://obsidian.md) with a home page you compose: a fast
 search across your whole vault, buttons you define yourself, and your recent files and
@@ -78,7 +81,9 @@ with ` — Author` for attribution.
 
 ### Recent files and bookmarks
 
-Recents are tracked as you open notes. Bookmarks come from Obsidian's core Bookmarks plugin.
+Obsidian supplies up to ten recent paths through `workspace.getLastOpenFiles()`.
+Missing files and files excluded by the Markdown filter are skipped. Opening a file
+does not write to the plugin's settings. Bookmarks come from Obsidian's core Bookmarks plugin.
 Each block has its own layout: a list, a dropdown that stays folded until you click its
 heading, or cards or pills that fit several entries side by side.
 Both rows support hover preview through the core Page preview plugin, which you can toggle on
@@ -100,35 +105,13 @@ own settings search**, and paths use real file and folder pickers instead of typ
 
 ![Home Launcher settings](media/screenshot-home-settings.png)
 
-## Compatibility
-
-| Your Obsidian | Version you get |
-| --- | --- |
-| 1.13.0 and later | **1.2.0** |
-| 1.11.0 – 1.12.x | **1.0.2** |
-| Older than 1.11 | not supported |
-
-You don't have to pick. Obsidian reads `versions.json` and installs the newest release your
-app can run, so installing from the community browser on 1.12 quietly gets you 1.0.2.
-
-1.0.2 has the same search, buttons, quote, recents and bookmarks. The difference is the
-settings screen: it uses the older API, so settings don't show up in Obsidian's settings
-search and paths are typed by hand rather than picked. Everything on the home page itself is
-identical.
-
 ## Installation
 
-### From the community plugins list
-
-Settings → Community plugins → Browse → search for "Home Launcher" → Install → Enable.
-
-**Requires Obsidian 1.13.0 or later.**
-
-### Manual
-
-Download `main.js`, `manifest.json` and `styles.css` from the
-[latest release](../../releases/latest) and drop them into
-`<your vault>/.obsidian/plugins/home-launcher/`, then reload Obsidian and enable the plugin.
+This fork requires Obsidian 1.13.0 or later. Disable the original Home Launcher first
+because both plugins register the same view. Copy `main.js`, `manifest.json` and
+`styles.css` from the build into `<your vault>/.obsidian/plugins/home-launcher-oleg-local/`.
+To reuse existing settings, copy the original plugin's `data.json` into that folder.
+Reload Obsidian and enable **Home Launcher (Local)**.
 
 ## Development
 
@@ -141,7 +124,7 @@ npm run dev
 vault:
 
 ```bash
-OBSIDIAN_PLUGIN_DIR="/path/to/vault/.obsidian/plugins/home-launcher" npm run build
+OBSIDIAN_PLUGIN_DIR="/path/to/vault/.obsidian/plugins/home-launcher-oleg-local" npm run build
 ```
 
 ## What it accesses, and why
